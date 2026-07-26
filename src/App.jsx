@@ -26,6 +26,13 @@ const services = [
     copy:
       "Block paved and resin-bound driveways with proper sub-base preparation — the part you don't see is the part that stops it sinking.",
   },
+  {
+    tag: "LANDSCAPING",
+    dim: "custom designs",
+    title: "All Landscaping Work",
+    copy:
+      "From garden transformations to hardscaping projects, we undertake all types of landscaping work with meticulous attention to detail and professional craftsmanship.",
+  },
 ];
 
 const testimonials = [
@@ -189,52 +196,102 @@ export default function App() {
           </div>
         </div>
 
-        {/* Signature site-plan illustration */}
+        {/* Detailed landscape illustration */}
         <div className="card" style={{ padding: "1.5rem" }}>
-          <svg viewBox="0 0 420 340" width="100%" height="auto" role="img" aria-label="Site plan sketch of a patio, fence line and driveway">
-            <rect x="0" y="0" width="420" height="340" fill="var(--white)" />
-            {/* Driveway */}
-            <rect x="20" y="220" width="160" height="95" fill="none" stroke="var(--ink)" strokeWidth="1.5" />
+          <svg viewBox="0 0 420 340" width="100%" height="auto" role="img" aria-label="Detailed landscape design showing patio, fencing, driveway and garden elements">
+            <defs>
+              <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style={{stopColor: '#E8F0F5', stopOpacity: 1}} />
+                <stop offset="100%" style={{stopColor: '#D4E8F0', stopOpacity: 1}} />
+              </linearGradient>
+              <linearGradient id="grassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style={{stopColor: '#7CB342', stopOpacity: 1}} />
+                <stop offset="100%" style={{stopColor: '#558B2F', stopOpacity: 1}} />
+              </linearGradient>
+            </defs>
+            
+            {/* Sky */}
+            <rect x="0" y="0" width="420" height="140" fill="url(#skyGrad)" />
+            
+            {/* Grass area */}
+            <rect x="0" y="140" width="420" height="200" fill="url(#grassGrad)" />
+            
+            {/* Decorative trees/shrubs in background */}
+            <circle cx="50" cy="120" r="30" fill="#4A7C2C" opacity="0.7" />
+            <circle cx="35" cy="135" r="25" fill="#5A8C3C" opacity="0.7" />
+            <circle cx="370" cy="110" r="35" fill="#4A7C2C" opacity="0.6" />
+            <circle cx="390" cy="130" r="28" fill="#5A8C3C" opacity="0.7" />
+            
+            {/* Driveway - detailed block paving */}
+            <rect x="20" y="220" width="160" height="100" fill="#9E8B7E" stroke="var(--ink)" strokeWidth="1.5" />
             {(() => {
-              const lines = [];
-              for (let i = 0; i < 8; i++) lines.push(
-                <line key={i} x1={20 + i * 20} y1="220" x2={20 + i * 20} y2="315" stroke="var(--ink)" strokeWidth="0.6" opacity="0.35" />
-              );
-              return lines;
+              const blocks = [];
+              for (let row = 0; row < 5; row++) {
+                for (let col = 0; col < 8; col++) {
+                  blocks.push(
+                    <rect key={`block-${row}-${col}`} x={22 + col * 20} y={222 + row * 19} width="18" height="17" fill="none" stroke="var(--stone-deep)" strokeWidth="0.8" opacity="0.5" />
+                  );
+                }
+              }
+              return blocks;
             })()}
-            <text x="30" y="212" className="dim-label">DRIVEWAY — 6.0m x 3.5m</text>
+            <text x="30" y="325" className="dim-label">DRIVEWAY — 6.0m x 3.5m</text>
 
-            {/* Patio */}
-            <rect x="220" y="60" width="150" height="120" fill="none" stroke="var(--moss)" strokeWidth="1.5" />
+            {/* Patio - detailed paving pattern */}
+            <rect x="220" y="60" width="150" height="120" fill="#C9B8A8" stroke="var(--moss)" strokeWidth="2" />
             {(() => {
-              const grid = [];
-              for (let i = 1; i < 5; i++) grid.push(<line key={"v"+i} x1={220 + i * 30} y1="60" x2={220 + i * 30} y2="180" stroke="var(--moss)" strokeWidth="0.6" opacity="0.4" />);
-              for (let i = 1; i < 4; i++) grid.push(<line key={"h"+i} x1="220" y1={60 + i * 30} x2="370" y2={60 + i * 30} stroke="var(--moss)" strokeWidth="0.6" opacity="0.4" />);
-              return grid;
+              const paving = [];
+              for (let i = 0; i < 5; i++) {
+                for (let j = 0; j < 4; j++) {
+                  paving.push(
+                    <rect key={`pave-${i}-${j}`} x={222 + j * 30} y={62 + i * 30} width="28" height="28" fill="none" stroke="var(--moss)" strokeWidth="1" opacity="0.6" />
+                  );
+                }
+              }
+              return paving;
             })()}
             <text x="228" y="52" className="dim-label">PATIO — 5.0m x 4.0m</text>
 
-            {/* Fence line */}
-            <line x1="20" y1="40" x2="200" y2="40" stroke="var(--rust)" strokeWidth="2" strokeDasharray="10 6" />
+            {/* Fence line - detailed posts and boards */}
             {(() => {
-              const posts = [];
-              for (let i = 0; i <= 6; i++) posts.push(
-                <circle key={i} cx={20 + i * 30} cy="40" r="3" fill="var(--rust)" />
-              );
-              return posts;
+              const fence = [];
+              for (let i = 0; i <= 6; i++) {
+                // Fence posts
+                fence.push(
+                  <rect key={`post-${i}`} x={18 + i * 30} y="28" width="4" height="28" fill="#8B7355" stroke="var(--rust)" strokeWidth="1" />
+                );
+                // Fence boards
+                if (i < 6) {
+                  fence.push(
+                    <line key={`board-${i}`} x1={26 + i * 30} y1="35" x2={38 + i * 30} y2="35" stroke="#A3532A" strokeWidth="2" />
+                  );
+                  fence.push(
+                    <line key={`board2-${i}`} x1={26 + i * 30} y1="42" x2={38 + i * 30} y2="42" stroke="#A3532A" strokeWidth="2" />
+                  );
+                  fence.push(
+                    <line key={`board3-${i}`} x1={26 + i * 30} y1="49" x2={38 + i * 30} y2="49" stroke="#A3532A" strokeWidth="2" />
+                  );
+                }
+              }
+              return fence;
             })()}
-            <text x="20" y="30" className="dim-label">FENCE LINE — 12.0m</text>
+            <text x="20" y="22" className="dim-label">FENCE LINE — 12.0m</text>
 
-            {/* Dimension arrows for driveway */}
-            <line x1="20" y1="325" x2="180" y2="325" stroke="var(--ink)" strokeWidth="1" opacity="0.5" />
-            <line x1="20" y1="320" x2="20" y2="330" stroke="var(--ink)" strokeWidth="1" opacity="0.5" />
-            <line x1="180" y1="320" x2="180" y2="330" stroke="var(--ink)" strokeWidth="1" opacity="0.5" />
+            {/* Decorative plants on patio edge */}
+            <circle cx="210" cy="90" r="8" fill="#6B8E23" opacity="0.8" />
+            <circle cx="195" cy="95" r="6" fill="#7BA428" opacity="0.8" />
+            <circle cx="385" cy="85" r="7" fill="#6B8E23" opacity="0.8" />
+            
+            {/* Dimension lines */}
+            <line x1="20" y1="330" x2="180" y2="330" stroke="var(--ink)" strokeWidth="1" opacity="0.5" />
+            <line x1="20" y1="325" x2="20" y2="335" stroke="var(--ink)" strokeWidth="1" opacity="0.5" />
+            <line x1="180" y1="325" x2="180" y2="335" stroke="var(--ink)" strokeWidth="1" opacity="0.5" />
 
-            {/* North arrow / scale mark, small studio touch */}
+            {/* North arrow */}
             <g transform="translate(370, 300)">
-              <line x1="0" y1="0" x2="0" y2="-22" stroke="var(--ink)" strokeWidth="1" />
+              <line x1="0" y1="0" x2="0" y2="-22" stroke="var(--ink)" strokeWidth="1.5" />
               <polygon points="0,-26 -4,-18 4,-18" fill="var(--ink)" />
-              <text x="-4" y="14" className="dim-label">N</text>
+              <text x="-4" y="14" className="dim-label" style={{fontSize: '11px'}}>N</text>
             </g>
           </svg>
         </div>
@@ -256,12 +313,10 @@ export default function App() {
       {/* SERVICES */}
       <section id="services" style={{ maxWidth: 1180, margin: "0 auto", padding: "4rem 1.25rem" }}>
         <h2 className="disp" style={{ fontSize: "2.2rem", marginBottom: "0.5rem" }}>What we build</h2>
-        <p style={{ maxWidth: 520, marginBottom: "2.5rem", lineHeight: 1.6 }}>
-          Three trades, one standard of work. Every job starts with proper
-          groundwork — that's the difference between something that lasts
-          and something that needs redone in three years.
+        <p style={{ maxWidth: 600, marginBottom: "2.5rem", lineHeight: 1.6 }}>
+          FH Contracts Scotland LTD undertake a range of landscaping services. From a simple patio to garden renovations our team to pride in providing the highest quality of work.
         </p>
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-4 gap-6">
           {services.map((s) => (
             <div key={s.title} className="card" style={{ padding: "1.75rem" }}>
               <div className="flex items-center justify-between" style={{ marginBottom: "1rem" }}>
@@ -382,6 +437,7 @@ export default function App() {
                     <option>Patio</option>
                     <option>Fencing</option>
                     <option>Driveway</option>
+                    <option>All Landscaping Work</option>
                     <option>Something else</option>
                   </select>
                 </div>
